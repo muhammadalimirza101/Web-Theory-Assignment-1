@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutomataIQ | Automation & AI Agent Studio</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #5f6b7a;
+      --paper: #f7f9fb;
+      --panel: #ffffff;
+      --line: #dbe3ea;
+      --teal: #0f9f9a;
+      --green: #20b15a;
+      --amber: #f5a524;
+      --cobalt: #2f6fed;
+      --charcoal: #192331;
+      --shadow: 0 18px 55px rgba(17, 24, 39, 0.13);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 249, 251, 0.88);
+      border-bottom: 1px solid rgba(219, 227, 234, 0.8);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: conic-gradient(from 180deg, var(--teal), var(--green), var(--amber), var(--cobalt), var(--teal));
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px rgba(15, 159, 154, 0.22);
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #425063;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .menu-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      background: currentColor;
+      border-radius: 999px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      color: #fff;
+      background: var(--charcoal);
+      box-shadow: 0 12px 28px rgba(25, 35, 49, 0.2);
+    }
+
+    .button.primary:hover {
+      background: #0d1420;
+    }
+
+    .button.secondary {
+      color: var(--charcoal);
+      background: #fff;
+      border-color: var(--line);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: #101926;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16, 25, 38, 0.95) 0%, rgba(16, 25, 38, 0.78) 37%, rgba(16, 25, 38, 0.28) 72%, rgba(16, 25, 38, 0.12) 100%),
+        url("assets/automation-ai-hero.png") center right / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(247, 249, 251, 0), var(--paper));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(720px, 100%);
+      padding: 84px 0 140px;
+      color: #fff;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #bfeee6;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(32, 177, 90, 0.16);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 610px;
+      margin-bottom: 32px;
+      color: #dce7ef;
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .hero .button.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 680px;
+    }
+
+    .proof-item {
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .proof-item strong {
+      display: block;
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .proof-item span {
+      color: #c7d6df;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.6fr);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font-size: clamp(31px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 10px 35px rgba(17, 24, 39, 0.05);
+    }
+
+    .service-card {
+      min-height: 285px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .icon.teal { background: var(--teal); }
+    .icon.green { background: var(--green); }
+    .icon.amber { background: var(--amber); color: #172033; }
+    .icon.cobalt { background: var(--cobalt); }
+
+    .service-card h3 {
+      margin: 22px 0 10px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #475569;
+      background: #f9fbfc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .workflow {
+      background: #ffffff;
+      border-block: 1px solid var(--line);
+    }
+
+    .workflow-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .process-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: #e9fbf6;
+      color: #08786f;
+      font-weight: 900;
+    }
+
+    .process-step h3 {
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .process-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .dashboard {
+      padding: 22px;
+      color: #eaf5f6;
+      background: #111b28;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: #a9bfcb;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .agent-map {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .agent-node {
+      min-height: 122px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .agent-node strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .agent-node span {
+      color: #a9bfcb;
+      font-size: 13px;
+    }
+
+    .status-line {
+      position: relative;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .status-line::before {
+      content: "";
+      position: absolute;
+      inset: 0 28% 0 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), var(--green), var(--amber));
+    }
+
+    .insight-band {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .insight {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .insight span {
+      display: block;
+      color: #9db2bd;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .insight strong {
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .agent-stack {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stack-card {
+      padding: 24px;
+      min-height: 250px;
+    }
+
+    .stack-card h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .stack-card p {
+      color: var(--muted);
+    }
+
+    .stack-card ul {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stack-card li {
+      display: flex;
+      gap: 9px;
+      color: #344154;
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .stack-card li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .case-study {
+      background: #edf4f1;
+      border-block: 1px solid #cfddd8;
+    }
+
+    .case-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.55fr);
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .case-copy {
+      padding: 34px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid #d8e4df;
+    }
+
+    .case-copy h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .case-copy p {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .metrics {
+      display: grid;
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 26px;
+      border-radius: var(--radius);
+      background: #14202e;
+      color: #fff;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 40px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: #b8c8cf;
+    }
+
+    .contact {
+      padding-bottom: 92px;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.55fr);
+      gap: 30px;
+      align-items: center;
+      padding: 36px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(135deg, #111827, #172331 55%, #123d3d);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 12px;
+      font-size: clamp(31px, 5vw, 50px);
+      line-height: 1.08;
+    }
+
+    .contact-panel p {
+      margin-bottom: 0;
+      color: #d2dee4;
+      font-size: 17px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      font: inherit;
+      outline: none;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #bfd0d8;
+    }
+
+    .contact-form select {
+      color: #e8f2f5;
+    }
+
+    .contact-form textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: #5b6675;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 940px) {
+      .menu-button {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 72px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links .button {
+        width: 100%;
+      }
+
+      .section-head,
+      .workflow-layout,
+      .case-layout,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid,
+      .agent-stack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(180deg, rgba(16, 25, 38, 0.95) 0%, rgba(16, 25, 38, 0.86) 62%, rgba(16, 25, 38, 0.58) 100%),
+          url("assets/automation-ai-hero.png") center / cover no-repeat;
+      }
+
+      .hero-content {
+        padding: 74px 0 112px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .proof-strip,
+      .service-grid,
+      .agent-stack,
+      .agent-map,
+      .insight-band {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .service-card,
+      .stack-card {
+        min-height: auto;
+      }
+
+      .contact-panel,
+      .case-copy {
+        padding: 24px;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="AutomataIQ home">
+        <span class="brand-mark">A</span>
+        <span>AutomataIQ</span>
+      </a>
+      <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#agents">Agent Stack</a>
+        <a href="#results">Results</a>
+        <a class="button primary" href="#contact">Start a Build</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Automation and AI agents hero">
+      <div class="shell">
+        <div class="hero-content">
+          <p class="eyebrow">Automation systems for modern operations</p>
+          <h1>AI agents that turn busywork into reliable workflows.</h1>
+          <p>AutomataIQ designs front-office, back-office, and data automation systems that connect your tools, reduce manual handoffs, and give teams agent-powered execution they can trust.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Book an Automation Audit</a>
+            <a class="button secondary" href="#services">Explore Services</a>
+          </div>
+          <div class="proof-strip" aria-label="Company highlights">
+            <div class="proof-item">
+              <strong>42%</strong>
+              <span>average cycle-time reduction</span>
+            </div>
+            <div class="proof-item">
+              <strong>24/7</strong>
+              <span>agent monitoring and escalation</span>
+            </div>
+            <div class="proof-item">
+              <strong>90+</strong>
+              <span>business tools integrated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Software automation built around how your company actually works.</h2>
+          <p>From discovery to deployment, every system is designed to match your tools, approval chains, data rules, and operational risk tolerance.</p>
+        </div>
+        <div class="service-grid">
+          <article class="card service-card">
+            <div>
+              <div class="icon teal">01</div>
+              <h3>AI Agent Development</h3>
+              <p>Task-specific agents for sales ops, support, finance, research, reporting, and internal knowledge work.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">LLM workflows</span>
+              <span class="tag">Human review</span>
+            </div>
+          </article>
+          <article class="card service-card">
+            <div>
+              <div class="icon green">02</div>
+              <h3>Business Process Automation</h3>
+              <p>Automated intake, routing, approvals, notifications, and exception handling across your existing stack.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">CRM</span>
+              <span class="tag">ERP</span>
+              <span class="tag">Helpdesk</span>
+            </div>
+          </article>
+          <article class="card service-card">
+            <div>
+              <div class="icon amber">03</div>
+              <h3>Data & Decision Systems</h3>
+              <p>Dashboards, data syncs, model-assisted triage, and decision support for teams that need accurate signals fast.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Analytics</span>
+              <span class="tag">Scoring</span>
+            </div>
+          </article>
+          <article class="card service-card">
+            <div>
+              <div class="icon cobalt">04</div>
+              <h3>Custom Software Portals</h3>
+              <p>Secure operational apps where teams can launch workflows, monitor agents, and manage approvals in one place.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Web apps</span>
+              <span class="tag">APIs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow">
+      <div class="shell workflow-layout">
+        <div>
+          <div class="section-head" style="display:block;margin-bottom:24px;">
+            <h2>Every automation gets a control layer.</h2>
+            <p style="margin-top:16px;">Agents should move fast, but never blindly. We design audit trails, fallback rules, permissions, and human checkpoints before anything reaches production.</p>
+          </div>
+          <div class="process-list">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Map the work</h3>
+                <p>Identify triggers, tools, approvals, edge cases, and the work that should stay human.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>Build the agent system</h3>
+                <p>Connect APIs, prompts, rules, data stores, and dashboards into a testable workflow.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Deploy with observability</h3>
+                <p>Track success rates, failures, latency, handoffs, and business outcomes from day one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dashboard" aria-label="Agent operations dashboard preview">
+          <div class="dashboard-top">
+            <span>Live Agent Operations</span>
+            <span>System Health: Stable</span>
+          </div>
+          <div class="agent-map">
+            <div class="agent-node">
+              <strong>Intake Agent</strong>
+              <span>Classifies requests, validates fields, and creates clean records.</span>
+            </div>
+            <div class="agent-node">
+              <strong>Research Agent</strong>
+              <span>Finds context, compares sources, and prepares concise summaries.</span>
+            </div>
+            <div class="agent-node">
+              <strong>Action Agent</strong>
+              <span>Drafts replies, updates systems, and escalates exceptions.</span>
+            </div>
+          </div>
+          <div class="status-line" aria-hidden="true"></div>
+          <div class="insight-band">
+            <div class="insight">
+              <span>Success Rate</span>
+              <strong>96.4%</strong>
+            </div>
+            <div class="insight">
+              <span>Manual Hours Saved</span>
+              <strong>318</strong>
+            </div>
+            <div class="insight">
+              <span>Avg. Handoff</span>
+              <strong>1.8m</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="shell">
+        <div class="section-head">
+          <h2>An agent stack for secure, measurable execution.</h2>
+          <p>We combine practical automation engineering with modern AI patterns, so the final system is useful in the messy reality of daily operations.</p>
+        </div>
+        <div class="agent-stack">
+          <article class="card stack-card">
+            <h3>Orchestration</h3>
+            <p>Multi-step workflows that route work between agents, APIs, databases, and teammates.</p>
+            <ul>
+              <li>Event triggers and queues</li>
+              <li>Tool calling and API actions</li>
+              <li>Retry and fallback rules</li>
+            </ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Knowledge</h3>
+            <p>Private retrieval systems that let agents reason over your documents, policies, and customer records.</p>
+            <ul>
+              <li>Vector search and RAG</li>
+              <li>Permission-aware context</li>
+              <li>Source-linked responses</li>
+            </ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Governance</h3>
+            <p>Monitoring and approvals that keep automation accountable as your business changes.</p>
+            <ul>
+              <li>Audit logs and reporting</li>
+              <li>Human-in-the-loop review</li>
+              <li>Performance dashboards</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-study" id="results">
+      <div class="shell case-layout">
+        <div class="case-copy">
+          <p class="eyebrow" style="color:#08786f;">Client outcome</p>
+          <h2>From scattered requests to one automated operations pipeline.</h2>
+          <p>A B2B services team replaced manual inbox triage, spreadsheet status tracking, and repeated CRM updates with a connected agent workflow. The new system classifies each request, gathers account context, drafts the next action, and alerts a manager only when judgment is required.</p>
+          <a class="button primary" href="#contact">Plan Your Workflow</a>
+        </div>
+        <div class="metrics" aria-label="Case study metrics">
+          <div class="metric">
+            <strong>11k</strong>
+            <span>monthly tasks handled by automation</span>
+          </div>
+          <div class="metric">
+            <strong>63%</strong>
+            <span>fewer manual status updates</span>
+          </div>
+          <div class="metric">
+            <strong>4.2x</strong>
+            <span>faster request resolution</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Build with us</p>
+            <h2>Ready to give your team an AI operations layer?</h2>
+            <p>Share the workflow you want to improve, and AutomataIQ will map the fastest path from manual process to controlled automation.</p>
+          </div>
+          <form class="contact-form">
+            <input type="text" name="name" placeholder="Your name" aria-label="Your name">
+            <input type="email" name="email" placeholder="Work email" aria-label="Work email">
+            <select name="service" aria-label="Service interest">
+              <option>AI Agent Development</option>
+              <option>Business Process Automation</option>
+              <option>Data & Decision Systems</option>
+              <option>Custom Software Portal</option>
+            </select>
+            <textarea name="message" placeholder="What workflow should we automate?" aria-label="Project message"></textarea>
+            <button class="button primary" type="submit">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>AutomataIQ. Automation, AI agents, and custom software systems.</span>
+      <span>hello@automataiq.example</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    const contactForm = document.querySelector(".contact-form");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = contactForm.querySelector("button");
+      button.textContent = "Request Sent";
+      button.disabled = true;
+      setTimeout(() => {
+        button.textContent = "Send Request";
+        button.disabled = false;
+      }, 2200);
+    });
+  </script>
+</body>
+</html>
